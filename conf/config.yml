@@ -30,7 +30,7 @@ backend:
 web:
   site_title: My WireGuard Server
   site_company_name: My Company
-  listening_address: :8080
+  listening_address: :__PORT__
   external_url: https://__DOMAIN__
   csrf_secret: super-s3cr3t-csrf
   session_secret: super-s3cr3t-session
