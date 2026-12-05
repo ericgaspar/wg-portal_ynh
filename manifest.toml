@@ -3,9 +3,9 @@
 packaging_format = 2
 
 id = "wg-portal"
-name = "WG Portal"
-description.en = "Explain in *a few (10~15) words* the purpose of the app or what it actually does (it is meant to give a rough idea to users browsing a catalog of 100+ apps)"
-description.fr = "Expliquez en *quelques* (10~15) mots l'utilité de l'app ou ce qu'elle fait (l'objectif est de donner une idée grossière pour des utilisateurs qui naviguent dans un catalogue de 100+ apps)"
+name = "WireGuard Portal"
+description.en = "UI to manage your WireGuard peers and interfaces"
+description.fr = "Interface utilisateur pour gérer vos pairs et vos interfaces WireGuard"
 
 version = "2.3.1~ynh1"
 
@@ -53,10 +53,14 @@ ram.runtime = "50M"
     rename = "wg-portal"
     in_subdir = false
     extract = false
-    url = "https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64"
-    sha256 = "f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51"
+    amd64.url = "https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_amd64"
+    amd64.sha256 = "f7399f7d7bd84169509c0fa5b3826687a01c284f0d3a5ad0877bdd6f43f14e51"
+    arm64.url = "https://github.com/h44z/wg-portal/releases/download/v2.3.1/wg-portal_linux_arm64"
+    arm64.ha256 = "73b524f7427c1975d1b0744a4c1ad82418ad07589df48f850d7a66935d9952e7"
 
-    # autoupdate.strategy = "latest_github_tag"
+    autoupdate.strategy = "latest_github_release"
+    autoupdate.asset.amd64 = "\\d+\\.\\d+/wg-portal_linux_amd64"
+    autoupdate.asset.arm64 = "\\d+\\.\\d+-/wg-portal_linux_arm64"
 
     [resources.system_user]
 
