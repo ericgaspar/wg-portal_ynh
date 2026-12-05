@@ -42,6 +42,14 @@ ynh_config_add_systemd
 yunohost service add "$app" --description="A short description of the app" --log="/var/log/$app/$app.log"
 
 #=================================================
+# ENABLE PORT FORWARDING
+#=================================================
+ynh_script_progression "Enabling port forwarding..."
+
+ynh_config_add --template="sysctl.conf" --destination="/etc/sysctl.d/$app.conf"
+sysctl -p /etc/sysctl.d/$app.conf
+
+#=================================================
 # CONFIGURE FIREWALL
 #=================================================
 ynh_script_progression "Configuring the firewall..."
