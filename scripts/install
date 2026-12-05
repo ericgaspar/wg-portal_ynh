@@ -7,6 +7,12 @@
 source _common.sh
 source /usr/share/yunohost/helpers
 
+api_token=$(ynh_string_random --length=24)
+api_password=$(ynh_string_random --length=24)
+csrf_secret=$(ynh_string_random --length=24)
+session_secret=$(ynh_string_random --length=24)
+encryption_passphrase=$(ynh_string_random --length=24)
+
 #=================================================
 # DOWNLOAD, CHECK AND UNPACK SOURCE
 #=================================================
