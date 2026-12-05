@@ -21,8 +21,3 @@ _ynh_config_restore_nftables() {
 
 interface=$(ip route | awk '/default/ { print $5 }' | head -n1)
 main_domain=$(cat /etc/yunohost/current_host)
-api_token=$(ynh_string_random --length=24)
-api_password=$(ynh_string_random --length=24)
-csrf_secret=$(ynh_string_random --length=24)
-session_secret=$(ynh_string_random --length=24)
-encryption_passphrase=$(ynh_string_random --length=24)
