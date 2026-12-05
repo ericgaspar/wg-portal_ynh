@@ -1,6 +1,6 @@
 core:
-  admin_user: test@example.com
-  admin_password: password
+  admin_user: __ADMIN__
+  admin_password: __PASSWORD__
   admin_api_token: super-s3cr3t-api-token-or-a-UUID
   import_existing: false
   create_default_peer_on_login: true
@@ -31,7 +31,7 @@ web:
   site_title: My WireGuard Server
   site_company_name: My Company
   listening_address: :8080
-  external_url: https://my.external-domain.com
+  external_url: https://__DOMAIN__
   csrf_secret: super-s3cr3t-csrf
   session_secret: super-s3cr3t-session
   request_logging: true
