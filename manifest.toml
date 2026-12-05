@@ -13,7 +13,7 @@ maintainers = ["eric_G"]
 
 [upstream]
 license = "MIT"
-website = "https://example.com"
+website = "https://wgportal.org/"
 code = "https://github.com/h44z/wg-portal"
 
 [integration]

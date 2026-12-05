@@ -1,1 +1,1 @@
-Ceci est une fausse description des fonctionalités de l'app
+WireGuard Portal est une interface utilisateur open source accessible via le Web qui facilite la configuration et la gestion des connexions VPN WireGuard. Elle s'appuie sur la bibliothèque officielle wgctrl de WireGuard.
