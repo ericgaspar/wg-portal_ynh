@@ -42,6 +42,27 @@ ynh_config_add_systemd
 yunohost service add "$app" --description="A short description of the app" --log="/var/log/$app/$app.log"
 
 #=================================================
+# CONFIGURE FIREWALL
+#=================================================
+ynh_script_progression "Configuring the firewall..."
+
+_ynh_config_add_nftables
+
+#=================================================
+# SECURE FILES AND DIRECTORIES
+#=================================================
+
+# Set permissions to app files
+chown -R $app: "$install_dir"
+chmod 750 "$install_dir"
+chmod -R o-rwx "$install_dir"
+
+chown root:$app /etc/wireguard
+chown $app:$app /etc/wireguard/*
+chmod 4770 /etc/wireguard
+chmod -R o-rwx /etc/wireguard
+
+#=================================================
 # START SYSTEMD SERVICE
 #=================================================
 ynh_script_progression "Starting $app's systemd service..."
